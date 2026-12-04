@@ -85,7 +85,6 @@ libelle = "Direction"
 champ = "dc.contributor.advisor"
 largeur = 10
 statistique = "Direction de recherche"
-compte = ["direction de recherche", "directions de recherche"]
 
 [[elements]]
 nom = "discipline"
