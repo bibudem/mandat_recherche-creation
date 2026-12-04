@@ -1,0 +1,110 @@
+# Paramètres de l'extraction des notices de Papyrus.
+# Les scripts lisent ce fichier. Modifier ce fichier ne demande aucun changement au code.
+
+[api]
+adresse = "https://umontreal.scholaris.ca/server/api/discover/search/objects"
+
+# prefixe : nom des fichiers du dossier sorties, suivi de la date de l'extraction,
+# par exemple notices_papyrus_20261130.json pour l'extraction et .zip pour l'archive des données.
+# page : emplacement de la page produite. GitHub Pages publie le dossier docs.
+[sorties]
+prefixe = "notices_papyrus"
+page = "docs/index.html"
+
+# Page.
+# outil : nom de l'outil, dans le bandeau et le pied de page.
+# titre : titre de la page, au-dessus des onglets.
+# depot : adresse du répertoire GitHub, pour les liens vers le code source, la licence
+#   et la déclaration d'utilisation de l'IA.
+# version : numéro de version affiché.
+[page]
+outil = "Extraction de notices DSpace"
+titre = "La recherche-création à l'UdeM"
+depot = "https://github.com/bibudem/extraction-notices-dspace"
+version = "1.0.0"
+
+# Vérification des notices dans la page. Sans cette section, la page est en lecture seule.
+# adresse : adresse du projet Supabase, créé avec supabase.sql.
+# cle_publique : clé publique du projet (Publishable key).
+# Ces deux valeurs sont publiques : la page les contient.
+[verification]
+adresse = "https://mtkjsywfdqibtxrywaoj.supabase.co"
+cle_publique = "sb_publishable_wMiScEBHkWJBUPftzMtB9g_MuXITZbh"
+
+[filtres]
+type_document = "Thèse ou mémoire / Thesis or Dissertation"
+annee_debut = 2021
+annee_fin = 2026
+
+# Chaque terme est cherché comme expression exacte.
+[termes]
+noyau = [
+    "recherche-création",
+    "research-creation",
+]
+graphies = [
+    "recherche en création",
+]
+personnes = [
+    "chercheur-créateur",
+    "chercheuse-créatrice",
+    "artiste chercheur",
+]
+voisins_francais = [
+    "recherche en pratique artistique",
+]
+voisins_anglais = [
+    "arts-based research",
+    "artistic research",
+]
+modalites = [
+    "creation-as-research",
+    "research-from-creation",
+    "research-for-creation",
+]
+
+# Recherche par une expression du titre.
+# disciplines : un titre est retenu quand la discipline contient un de ces mots.
+# La comparaison ne tient pas compte des majuscules ni des accents.
+[titre]
+disciplines = ["littérature", "études", "traduction"]
+
+# Une expression par bloc [[titre.expressions]].
+# requete : envoyée telle quelle à Papyrus. Elle cherche dans le champ du titre.
+# motif : expression régulière. Un titre est retenu quand il contient ce motif.
+# Chaque motif décrit le mot devant « de », « d' », « du » ou « des »,
+# au masculin, au féminin ou au pluriel.
+[[titre.expressions]]
+nom = "suivi de"
+requete = "dc.title:suivi*"
+motif = '''[Ss]uivie?s? d(e\b|u\b|es\b|['’])'''
+
+[[titre.expressions]]
+nom = "précédé de"
+requete = "dc.title:précédé"
+motif = '''[Pp]r[ée]c[ée]d[ée]e?s? d(e\b|u\b|es\b|['’])'''
+
+# Notices exclues des fichiers produits, avec le motif de l'exclusion.
+# Une ligne par notice : le lien de la notice, puis le motif. Exemple :
+# "https://doi.org/10.71781/0000" = "Hors sujet : le terme apparaît dans une citation."
+[notices_exclues]
+
+# Termes exclus de la recherche, avec le motif de l'exclusion.
+# Les scripts ne cherchent pas ces termes. Ils sont reportés dans les fichiers produits.
+# Les nombres de résultats sont ceux du 30 novembre 2026, pour la période de 2022 à 2026.
+[termes_exclus]
+"thèse-création" = "Aucun résultat."
+"thèse création-recherche" = "Aucun résultat."
+"studio-based thesis" = "Aucun résultat."
+"studio-based research" = "Aucun résultat."
+"recherche création" = "Même nombre de résultats que « recherche-création »."
+"création-recherche" = "Tous ses résultats sont déjà trouvés par « recherche-création »."
+"research-creation thesis" = "Expression qui contient « research-creation » : résultats déjà trouvés."
+"recherche-création médiatique" = "Expression qui contient « recherche-création » : résultats déjà trouvés."
+"practice as research" = "147 résultats, plus que « research-creation » : bruit présumé, non vérifié."
+"practice-based research" = "Résultats en santé et en sciences sociales, sans rapport avec la recherche-création."
+"practice-led research" = "Résultats en santé et en sciences sociales, sans rapport avec la recherche-création."
+"recherche-action" = "Écarté avant le test : désigne aussi une méthode de sciences sociales."
+"recherche-intervention" = "Écarté avant le test : désigne aussi une méthode de sciences sociales."
+"RC" = "Écarté avant le test : sigle trop court."
+"creative presentations of research" = "Écarté avant le test : expression trop générale."
