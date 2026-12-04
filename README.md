@@ -1,10 +1,8 @@
 # mandat_recherche-creation
 
-À l'usage du mandat recherche-création. 
+Ce répertoire GitHub sert au mandat recherche-création. Il contient les paramètres et la page des notices repérées dans Papyrus : celles des mémoires et des thèses liés à la recherche-création.
 
-Ce répertoire GitHub contient les paramètres et la page contenant les notices des mémoires et des thèses repérés liés à la recherche-création provenant de Papyrus.
-
-La durée de vie de ce répertoire devrait s'étendre jusqu'en avril 2027.
+Ce répertoire devrait être conservé jusqu'en avril 2027.
 
 ## Composition
 
