@@ -1,5 +1,5 @@
-# Paramètres de l'extraction des notices de Papyrus.
-# Les scripts lisent ce fichier. Modifier ce fichier ne demande aucun changement au code.
+# Paramètres du projet : dépôt interrogé, recherche, page et vérification.
+# La commande notices lit ce fichier dans le dossier courant.
 
 [api]
 adresse = "https://umontreal.scholaris.ca/server/api/discover/search/objects"
@@ -30,6 +30,26 @@ version = "1.0.0"
 [verification]
 adresse = "https://mtkjsywfdqibtxrywaoj.supabase.co"
 cle_publique = "sb_publishable_wMiScEBHkWJBUPftzMtB9g_MuXITZbh"
+
+# Champ de métadonnées du dépôt pour chaque élément d'une notice.
+# lien : le premier champ de la liste qui a une valeur est retenu.
+[champs]
+titre = "dc.title"
+auteurs = "dc.contributor.author"
+direction = "dc.contributor.advisor"
+discipline = "etd.degree.discipline"
+cycle = "etd.degree.level"
+date = "dc.date.issued"
+resumes = "dc.description.abstract"
+lien = ["dc.identifier.doi", "dc.identifier.uri"]
+
+# Champs de recherche : champs où les termes sont repérés.
+# Le nom à gauche est la valeur inscrite dans la colonne champ des fichiers produits.
+[champs_recherche]
+titre = "dc.title"
+"résumé" = "dc.description.abstract"
+"mots-clés" = "dc.subject"
+description = "dcterms.description"
 
 [filtres]
 type_document = "Thèse ou mémoire / Thesis or Dissertation"

@@ -8,7 +8,7 @@ Ce répertoire devrait être conservé jusqu'en avril 2027.
 
 | Fichier | Rôle |
 |---|---|
-| `termes.toml` | Paramètres : adresse de l'API, filtres, termes de recherche, page, vérification |
+| `parametres.toml` | Paramètres : adresse de l'API, champs de métadonnées, filtres, termes de recherche, page, vérification |
 | `docs/index.html` | Page produite, publiée par GitHub Pages |
 | `docs/logo-bib.svg`, `docs/logo-bib-blanc.svg` | Logo du bandeau de la page, pour le thème clair et le thème sombre |
 
