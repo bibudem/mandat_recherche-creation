@@ -1,8 +1,10 @@
-# Paramètres du projet : dépôt interrogé, recherche, page et vérification.
+# Paramètres du projet : instance DSpace interrogée, recherche, page et vérification.
 # La commande notices lit ce fichier dans le dossier courant.
 
-# Dépôt DSpace interrogé.
-# adresse : adresse de l'API de recherche du dépôt.
+# Instance DSpace interrogée.
+# adresse : adresse de l'API de recherche de l'instance.
+# collection : identifiant d'une collection, pour y limiter la recherche. Facultatif.
+#   L'identifiant est la suite de chiffres et de lettres de l'adresse de la collection, après « /collections/ ».
 # nom et documents : textes de la section « Source » de l'onglet « Méthodologie ». Facultatifs.
 [api]
 adresse = "https://umontreal.scholaris.ca/server/api/discover/search/objects"
@@ -32,11 +34,11 @@ limites = [
 # Libellés de la page, facultatifs.
 # types : intitulé du menu des types. Sans valeur : « Tous les types ».
 # date : titre du graphique par année. Sans valeur : « Année ».
-# depot : intitulé du dépôt dans l'onglet « Méthodologie ». Sans valeur : « Dépôt ».
+# instance : intitulé de l'instance dans l'onglet « Méthodologie ». Sans valeur : « Instance DSpace ».
 [libelles]
 types = "Mémoires et thèses"
 date = "Année de dépôt"
-depot = "Dépôt institutionnel"
+instance = "Dépôt institutionnel"
 
 # Vérification des notices dans la page. Sans cette section, la page est en lecture seule.
 # adresse : adresse du projet Supabase, créé avec supabase.sql.
@@ -46,7 +48,7 @@ depot = "Dépôt institutionnel"
 adresse = "https://mtkjsywfdqibtxrywaoj.supabase.co"
 cle_publique = "sb_publishable_wMiScEBHkWJBUPftzMtB9g_MuXITZbh"
 
-# Socle d'une notice : champ de métadonnées du dépôt pour chaque élément commun à tous les projets.
+# Socle d'une notice : champ de métadonnées de l'instance pour chaque élément commun à tous les projets.
 # Une liste de champs est lue dans l'ordre : le premier champ qui a une valeur est retenu.
 # date : l'année est le premier nombre de quatre chiffres de la valeur.
 [champs]
@@ -65,7 +67,8 @@ resumes = "dc.description.abstract"
 # Éléments propres au projet. Chaque élément est une colonne de la page et des fichiers produits.
 # nom : nom de la colonne dans les fichiers produits.
 # libelle : intitulé de la colonne dans la page.
-# champ : champ de métadonnées du dépôt.
+# champ : champ de métadonnées de l'instance.
+# separateur : caractère qui sépare plusieurs noms réunis dans une valeur, par exemple ";". Facultatif.
 # filtre : intitulé du menu de la page. Sans valeur, l'élément n'a pas de menu.
 # statistique : titre de l'encadré de l'onglet « Statistiques ». Sans valeur, l'élément n'a pas d'encadré.
 # compte : singulier et pluriel, pour le sommaire des résultats.
@@ -105,11 +108,11 @@ description = "dcterms.description"
 [notes_champs]
 description = "Le terme est dans le champ de description, par exemple « Mémoire en recherche-création »."
 
-# Filtres de recherche du dépôt : nom du filtre, puis valeur exacte.
+# Filtres de recherche de l'instance : nom du filtre, puis valeur exacte.
 [filtres]
 itemtype = "Thèse ou mémoire / Thesis or Dissertation"
 
-# Période, facultative : filtre de date du dépôt, première et dernière année.
+# Période, facultative : filtre de date de l'instance, première et dernière année.
 [periode]
 filtre = "dateIssued"
 annee_debut = 2021
