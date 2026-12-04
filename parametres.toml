@@ -1,27 +1,42 @@
 # Paramètres du projet : dépôt interrogé, recherche, page et vérification.
 # La commande notices lit ce fichier dans le dossier courant.
 
+# Dépôt DSpace interrogé.
+# adresse : adresse de l'API de recherche du dépôt.
+# nom et documents : textes de la section « Source » de l'onglet « Méthodologie ». Facultatifs.
 [api]
 adresse = "https://umontreal.scholaris.ca/server/api/discover/search/objects"
+nom = "Papyrus, Université de Montréal"
+documents = "Mémoires de maîtrise et thèses de doctorat"
 
 # prefixe : nom des fichiers du dossier sorties, suivi de la date de l'extraction,
 # par exemple notices_papyrus_20261130.json pour l'extraction et .zip pour l'archive des données.
+# Le préfixe distingue aussi ce que la page conserve dans le navigateur : il est propre au projet.
 # page : emplacement de la page produite. GitHub Pages publie le dossier docs.
 [sorties]
 prefixe = "notices_papyrus"
 page = "docs/index.html"
 
 # Page.
-# outil : nom de l'outil, dans le bandeau et le pied de page.
 # titre : titre de la page, au-dessus des onglets.
-# depot : adresse du répertoire GitHub, pour les liens vers le code source, la licence
-#   et la déclaration d'utilisation de l'IA.
-# version : numéro de version affiché.
+# instructions : fichier HTML du projet, affiché dans l'onglet « Instructions ». Facultatif.
+# limites : lignes de la section « Limites » de l'onglet « Méthodologie ». Facultatif.
 [page]
-outil = "Extraction de notices DSpace"
 titre = "La recherche-création à l'UdeM"
-depot = "https://github.com/bibudem/extraction-notices-dspace"
-version = "1.0.0"
+instructions = "instructions.html"
+limites = [
+    "L'identification d'un document lors du repérage ne suffit pas à confirmer son appartenance à la recherche-création.",
+    "Un document dont le titre ou la notice ne contient aucun des termes retenus n'est pas repéré.",
+]
+
+# Libellés de la page, facultatifs.
+# types : intitulé du menu des types. Sans valeur : « Tous les types ».
+# date : titre du graphique par année. Sans valeur : « Année ».
+# depot : intitulé du dépôt dans l'onglet « Méthodologie ». Sans valeur : « Dépôt ».
+[libelles]
+types = "Mémoires et thèses"
+date = "Année de dépôt"
+depot = "Dépôt institutionnel"
 
 # Vérification des notices dans la page. Sans cette section, la page est en lecture seule.
 # adresse : adresse du projet Supabase, créé avec supabase.sql.
@@ -31,17 +46,52 @@ version = "1.0.0"
 adresse = "https://mtkjsywfdqibtxrywaoj.supabase.co"
 cle_publique = "sb_publishable_wMiScEBHkWJBUPftzMtB9g_MuXITZbh"
 
-# Champ de métadonnées du dépôt pour chaque élément d'une notice.
-# lien : le premier champ de la liste qui a une valeur est retenu.
+# Socle d'une notice : champ de métadonnées du dépôt pour chaque élément commun à tous les projets.
+# Une liste de champs est lue dans l'ordre : le premier champ qui a une valeur est retenu.
+# date : l'année est le premier nombre de quatre chiffres de la valeur.
 [champs]
 titre = "dc.title"
-auteurs = "dc.contributor.author"
-direction = "dc.contributor.advisor"
-discipline = "etd.degree.discipline"
-cycle = "etd.degree.level"
-date = "dc.date.issued"
-resumes = "dc.description.abstract"
 lien = ["dc.identifier.doi", "dc.identifier.uri"]
+date = "dc.date.issued"
+type = "etd.degree.level"
+resumes = "dc.description.abstract"
+
+# Type affiché, selon la valeur du champ type : texte contenu dans la valeur, puis type affiché.
+# Sans cette section, la valeur du champ est affichée telle quelle.
+[types]
+"Maîtrise" = "mémoire"
+"Doctorat" = "thèse"
+
+# Éléments propres au projet. Chaque élément est une colonne de la page et des fichiers produits.
+# nom : nom de la colonne dans les fichiers produits.
+# libelle : intitulé de la colonne dans la page.
+# champ : champ de métadonnées du dépôt.
+# filtre : intitulé du menu de la page. Sans valeur, l'élément n'a pas de menu.
+# statistique : titre de l'encadré de l'onglet « Statistiques ». Sans valeur, l'élément n'a pas d'encadré.
+# compte : singulier et pluriel, pour le sommaire des résultats.
+# largeur : largeur de la colonne dans la page, en pourcentage. Sans valeur, les colonnes se partagent le tiers de la page.
+[[elements]]
+nom = "auteur"
+libelle = "Auteur"
+champ = "dc.contributor.author"
+largeur = 10
+
+[[elements]]
+nom = "direction"
+libelle = "Direction"
+champ = "dc.contributor.advisor"
+largeur = 10
+statistique = "Direction de recherche"
+compte = ["direction de recherche", "directions de recherche"]
+
+[[elements]]
+nom = "discipline"
+libelle = "Discipline"
+champ = "etd.degree.discipline"
+filtre = "Toutes les disciplines"
+largeur = 13
+statistique = "Discipline"
+compte = ["discipline", "disciplines"]
 
 # Champs de recherche : champs où les termes sont repérés.
 # Le nom à gauche est la valeur inscrite dans la colonne champ des fichiers produits.
@@ -51,8 +101,17 @@ titre = "dc.title"
 "mots-clés" = "dc.subject"
 description = "dcterms.description"
 
+# Notes de l'onglet « Méthodologie » sur un champ de recherche. Section facultative.
+[notes_champs]
+description = "Le terme est dans le champ de description, par exemple « Mémoire en recherche-création »."
+
+# Filtres de recherche du dépôt : nom du filtre, puis valeur exacte.
 [filtres]
-type_document = "Thèse ou mémoire / Thesis or Dissertation"
+itemtype = "Thèse ou mémoire / Thesis or Dissertation"
+
+# Période, facultative : filtre de date du dépôt, première et dernière année.
+[periode]
+filtre = "dateIssued"
 annee_debut = 2021
 annee_fin = 2026
 
@@ -83,8 +142,8 @@ modalites = [
     "research-for-creation",
 ]
 
-# Recherche par une expression du titre.
-# disciplines : un titre est retenu quand la discipline contient un de ces mots.
+# Recherche par une expression du titre. Section facultative.
+# disciplines : un titre est retenu quand l'élément discipline contient un de ces mots. Facultatif.
 # La comparaison ne tient pas compte des majuscules ni des accents.
 [titre]
 disciplines = ["littérature", "études", "traduction"]
